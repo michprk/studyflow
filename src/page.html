@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studyflow, l'appli qui t'aide à comprendre tes cours</title>
+    <meta
+      name="description"
+      content="Studyflow transforme tes cours en fiches, t'explique et t'interroge avant l'interro. Une appli créée par deux élèves de 4e secondaire."
+    />
+    <meta name="theme-color" content="#6b4bef" />
+    <link rel="icon" href="img/icone.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Studyflow, l'appli qui t'aide à comprendre tes cours" />
+    <meta property="og:description" content="Une appli créée par deux élèves de 4e secondaire." />
+    <meta property="og:image" content="https://michprk.github.io/studyflow/img/partage.jpg" />
+    <meta property="og:url" content="https://michprk.github.io/studyflow/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      document.documentElement.classList.add("js");
+      try {
+        if (localStorage.getItem("studyflow-calme") === "1")
+          document.documentElement.classList.add("calme");
+      } catch {}
+    </script>
+    <link rel="preload" href="robot/robot.bin" as="fetch" crossorigin />
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three.module.min.js" } }
+    </script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+
+    <header class="entete">
+      <a class="marque" href="#haut" aria-label="Studyflow, retour en haut">
+        <img src="img/studyflow-mark.png" alt="" width="40" height="40" />
+        <img src="img/studyflow-wordmark.png" alt="" width="124" height="28" />
+      </a>
+      <nav aria-label="Sections de la page">
+        <a href="#fiche">Les fiches</a>
+        <a href="#appli">Toute l'appli</a>
+        <a href="#parents">Parents et écoles</a>
+        <a class="nav-demo" href="#video">La vidéo</a>
+      </nav>
+    </header>
+
+    <main id="contenu">
+      <section class="accueil" id="haut">
+        <h1>L'appli qui t'aide à comprendre tes cours</h1>
+        <p class="accueil-texte">
+          Tu prends ton cours en photo. <span data-nom="Ton bot">Ton&nbsp;bot</span> en fait une fiche, t'explique ce qui coince et te prépare
+          à l'interro.
+        </p>
+        <div class="ancre ancre-accueil" data-pose="accueil">
+          <p class="main souffle" id="souffle">Caresse-lui la tête</p>
+        </div>
+        <form class="nommer" id="nommer">
+          <label for="nom">Choisis le nom de ton bot</label>
+          <input id="nom" name="nom" type="text" maxlength="12" autocomplete="off" spellcheck="false" placeholder="Son nom" />
+          <p id="nom-etat" role="status"></p>
+        </form>
+      </section>
+
+      <section class="fiche-section" id="fiche">
+        <div class="titre">
+          <h2>Tu prends ta page en photo. <span data-nom="Ton bot">Ton&nbsp;bot</span> en fait une fiche.</h2>
+          <div class="bascule" role="group" aria-label="Choisir ce qui est affiché">
+            <button type="button" data-vue="cours" aria-pressed="true">Ton cours</button>
+            <button type="button" data-vue="fiche" aria-pressed="false">Ta fiche</button>
+          </div>
+        </div>
+
+        <div class="plateau">
+        <div class="scene" id="scene">
+          <div class="vue-cours">
+            <article class="cahier" aria-label="Une page de cours écrite à la main">
+              <p class="c-date">jeudi, sciences</p>
+              <h3>la photosynthèse !!</h3>
+              <p>la plante fabrique sa nourriture <s>avec la terre</s> avec la <u>lumière</u></p>
+              <p>il lui faut eau (racines) + CO2 (air, par les feuilles)</p>
+              <p class="c-decale">→ elle fait du glucose et rejette O2</p>
+              <p>où ? <s>dans la tige</s> chloroplastes = vert (chloro... phylle ?)</p>
+              <p class="c-marge">attention elle respire aussi, jour ET nuit</p>
+              <p class="c-interro">interro la semaine pro</p>
+              <svg class="c-gribouillis" viewBox="0 0 120 90" aria-hidden="true">
+                <path d="M60 84C58 60 62 44 60 30M60 52C44 50 34 40 34 26c16 0 26 10 26 26zM60 40c0-16 10-26 28-28 0 16-10 28-28 28z" />
+                <path d="M100 14l8-8M106 24h12M94 8V0" />
+              </svg>
+              <span class="balayage" aria-hidden="true"></span>
+            </article>
+          </div>
+
+          <article class="vue-fiche" aria-label="La fiche">
+            <header>
+              <p class="main f-sur">Ta fiche</p>
+              <h3 class="main"><span>La photosynthèse</span></h3>
+            </header>
+            <div class="f-resume piece" style="--n: 0">
+              <h4 class="main">En 30 secondes</h4>
+              <p>
+                Une plante verte fabrique elle-même sa nourriture. Avec la lumière, elle transforme
+                l'eau et le dioxyde de carbone en glucose, et elle rejette du dioxygène.
+              </p>
+            </div>
+            <div class="f-schema piece" style="--n: 1" aria-label="Le schéma">
+              <p>Lumière, eau et dioxyde de carbone</p>
+              <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 12c12-6 24 6 36 0M34 5l8 7-9 5" /></svg>
+              <p class="f-centre">Photosynthèse, dans les chloroplastes</p>
+              <svg viewBox="0 0 48 24" aria-hidden="true"><path d="M4 12c12-6 24 6 36 0M34 5l8 7-9 5" /></svg>
+              <p>Glucose et dioxygène</p>
+            </div>
+            <div class="f-carte bleu piece" style="--n: 2">
+              <h4 class="main">Ce qu'elle prend</h4>
+              <p>L'eau arrive par les racines. Le dioxyde de carbone entre par les feuilles.</p>
+            </div>
+            <div class="f-carte orange piece" style="--n: 3">
+              <h4 class="main">Ce qu'elle fabrique</h4>
+              <p>Du glucose, qui la nourrit. Le dioxygène, lui, part dans l'air.</p>
+            </div>
+            <div class="f-carte vert piece" style="--n: 4">
+              <h4 class="main">Où ça se passe</h4>
+              <p>Dans les chloroplastes. Ils contiennent la chlorophylle, qui capte la lumière.</p>
+            </div>
+            <div class="f-carte rose piece" style="--n: 5">
+              <h4 class="main">Le piège</h4>
+              <p>La plante respire aussi, comme nous. Et elle le fait jour et nuit.</p>
+            </div>
+          </article>
+        </div>
+        <div class="ancre ancre-lecture" data-pose="lecture"></div>
+        </div>
+      </section>
+
+      <section class="video-section" id="video">
+        <div class="v-titre">
+          <h2>La vraie appli, en 4 minutes</h2>
+          <div class="ancre ancre-video" data-pose="perche"></div>
+        </div>
+        <video
+          controls
+          playsinline
+          preload="none"
+          poster="img/affiche.jpg"
+          src="https://michprk.github.io/studyflow-demo/studyflow.mp4"
+          aria-label="Démo de Studyflow, 4 minutes, sous-titrée"
+        ></video>
+        <p class="v-suite">
+          Dans la vidéo, le bot s'appelle Flo. Tu y verras aussi le planning de révisions, les cartes
+          à réviser et tes notes face à ton objectif.
+        </p>
+      </section>
+
+      <section class="appli" id="appli">
+        <h2>Tout ton travail scolaire au même endroit</h2>
+        <div class="vitre">
+          <div class="photo" id="photo">
+            <img class="fond" src="img/bureau.webp" width="2048" height="1152" alt="Une élève travaille à son bureau, Studyflow ouvert sur son ordinateur portable" />
+            <div class="ecran">
+              <img src="img/appli/journee.webp" alt="Écran de Studyflow : ta journée" width="1280" height="800" data-ecran="journee" class="la" data-texte="Tes tâches, tes interros et tes fiches du jour." data-titre="Ta journée" />
+              <img src="img/appli/tuteur.webp" alt="" width="1280" height="800" data-ecran="tuteur" data-texte="Un indice, puis un autre. Jamais la réponse toute faite." data-titre="Le tuteur" loading="lazy" />
+              <img src="img/appli/calendrier.webp" alt="" width="1280" height="800" data-ecran="calendrier" data-texte="Écris «&nbsp;interro de maths jeudi&nbsp;», c'est noté." data-titre="Le calendrier" loading="lazy" />
+              <img src="img/appli/examens.webp" alt="" width="1280" height="800" data-ecran="examens" data-texte="Ce qu'il te reste à revoir, et combien de jours." data-titre="Les examens" loading="lazy" />
+              <img src="img/appli/cartes.webp" alt="" width="1280" height="800" data-ecran="cartes" data-texte="Une question, tu réponds de tête, tu retournes." data-titre="Les cartes" loading="lazy" />
+              <img src="img/appli/quiz.webp" alt="" width="1280" height="800" data-ecran="quiz" data-texte="Des questions tirées de ton cours." data-titre="Les quiz" loading="lazy" />
+              <img src="img/appli/erreurs.webp" alt="" width="1280" height="800" data-ecran="erreurs" data-texte="Ce que tu rates revient après 3, 7 et 21 jours." data-titre="Le carnet d'erreurs" loading="lazy" />
+              <img src="img/appli/notes.webp" alt="" width="1280" height="800" data-ecran="notes" data-texte="Ta moyenne, et la note à viser pour ton objectif." data-titre="Les notes" loading="lazy" />
+              <img src="img/appli/focus.webp" alt="" width="1280" height="800" data-ecran="focus" data-texte="25 minutes de travail, 5 minutes de pause." data-titre="Le focus" loading="lazy" />
+            </div>
+            <div class="ancre ancre-bureau" data-pose="bureau"></div>
+          </div>
+        </div>
+        <div class="barre">
+          <p id="legende" aria-live="polite">Tes tâches, tes interros et tes fiches du jour.</p>
+          <div class="onglets" role="group" aria-label="Voir un écran de l'appli">
+            <button type="button" data-ecran="journee" aria-pressed="true">Ta journée</button>
+            <button type="button" data-ecran="tuteur" aria-pressed="false">Le tuteur</button>
+            <button type="button" data-ecran="calendrier" aria-pressed="false">Le calendrier</button>
+            <button type="button" data-ecran="examens" aria-pressed="false">Les examens</button>
+            <button type="button" data-ecran="cartes" aria-pressed="false">Les cartes</button>
+            <button type="button" data-ecran="quiz" aria-pressed="false">Les quiz</button>
+            <button type="button" data-ecran="erreurs" aria-pressed="false">Le carnet d'erreurs</button>
+            <button type="button" data-ecran="notes" aria-pressed="false">Les notes</button>
+            <button type="button" data-ecran="focus" aria-pressed="false">Le focus</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="interro-section" id="interro">
+        <div class="i-texte">
+          <h2>Une interro comme celles de ton prof, avant la vraie</h2>
+          <p><span data-nom="Ton bot">Ton&nbsp;bot</span> la prépare avec ton cours, puis te rend ta copie corrigée en rouge.</p>
+          <div class="ancre ancre-interro" data-pose="corrige"></div>
+        </div>
+
+        <article class="copie" id="copie" aria-label="Exemple d'interro corrigée">
+          <div class="cp-tete">
+            <p>Nom : <span class="main">Lina</span></p>
+            <p>Cours : Sciences</p>
+            <p class="cp-note"><span class="main" data-total>15</span> / 20</p>
+          </div>
+
+          <section class="q">
+            <h3>1. Souligne la bonne réponse. <span class="pts"><i class="main">2</i> / 3</span></h3>
+            <p>a) Une plante absorbe l'eau par <u>ses racines</u><b class="v"></b>, ses fleurs, son écorce.</p>
+            <p>b) Pendant la photosynthèse, elle rejette du dioxyde de carbone, <u>du dioxygène</u><b class="v"></b>, de l'azote.</p>
+            <p>c) Une plante respire le jour, <u class="faux">la nuit</u><b class="x"></b>, <span class="entoure">le jour et la nuit</span>.</p>
+          </section>
+
+          <section class="q">
+            <h3>2. Complète avec le bon mot. <span class="pts"><i class="main">3</i> / 4</span></h3>
+            <p>
+              La photosynthèse a lieu dans les <span class="trou">chloroplastes</span><b class="v"></b>.
+              Ils contiennent un pigment vert, la <span class="trou vide"></span> <em class="main">chlorophylle</em>, qui
+              capte la <span class="trou">lumière</span><b class="v"></b>. La plante fabrique alors du
+              <span class="trou">glucose</span><b class="v"></b>.
+            </p>
+          </section>
+
+          <section class="q">
+            <h3>3. Complète le tableau. <span class="pts"><i class="main">5</i> / 6</span></h3>
+            <table>
+              <thead>
+                <tr><td></td><th scope="col">Photosynthèse</th><th scope="col">Respiration</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Quand ?</th><td><span class="main">à la lumière</span><b class="v"></b></td><td><span class="main">jour et nuit</span><b class="v"></b></td></tr>
+                <tr><th scope="row">Gaz absorbé</th><td><span class="main">CO2</span><b class="v"></b></td><td><span class="main">O2</span><b class="v"></b></td></tr>
+                <tr><th scope="row">Gaz rejeté</th><td><span class="main faux">CO2</span><b class="x"></b> <em class="main">O2</em></td><td><span class="main">CO2</span><b class="v"></b></td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section class="q">
+            <h3>4. Pourquoi une plante enfermée dans le noir finit-elle par mourir ? <span class="pts"><i class="main">5</i> / 7</span></h3>
+            <p class="main redige">
+              Sans lumière elle ne peut plus faire la photosynthèse, donc elle ne fabrique plus de glucose
+              et elle n'a plus d'énergie.
+            </p>
+            <p class="main remarque">Bien expliqué. Ajoute qu'elle continue à respirer et qu'elle vide ses réserves.</p>
+          </section>
+        </article>
+      </section>
+
+      <section class="histoire" id="histoire">
+        <img src="img/amis.webp" width="2048" height="1152" loading="lazy" alt="Trois élèves rient devant un ordinateur portable, à la bibliothèque" />
+        <div>
+          <h2>Imaginée par deux élèves de 4e secondaire</h2>
+          <p>On s'appelle Michal et Mamoudou. On voulait une IA qui nous fait réfléchir, pas une IA qui répond à notre place.</p>
+        </div>
+      </section>
+
+      <section class="parents" id="parents">
+        <h2>Pour les parents et les écoles</h2>
+        <dl>
+          <div>
+            <dt>L'élève écrit, l'IA guide</dt>
+            <dd>Elle peut se tromper : une réponse fausse se signale en un clic.</dd>
+          </div>
+          <div>
+            <dt>Ni publicité, ni vente de données</dt>
+            <dd>Avant 13 ans, il faut l'accord d'un parent.</dd>
+          </div>
+          <div>
+            <dt>Gratuit pour commencer</dt>
+            <dd>Puis une formule autour de 5 € par mois, sans obligation.</dd>
+          </div>
+          <div>
+            <dt>Encore en préparation</dt>
+            <dd>L'appli est construite, pas encore ouverte aux élèves.</dd>
+          </div>
+        </dl>
+        <p class="vers-rgpd"><a class="lien" href="confidentialite.html">Vie privée, RGPD et intelligence artificielle</a></p>
+      </section>
+
+      <section class="fin">
+        <div>
+          <h2>Présente <span data-nom="ton bot">ton&nbsp;bot</span> à ta classe</h2>
+          <div class="actions">
+            <button class="bouton clair" type="button" id="partager">Partager la page</button>
+          </div>
+          <p class="partage-etat" id="partage-etat" role="status"></p>
+        </div>
+        <div class="ancre ancre-fin" data-pose="fin"></div>
+      </section>
+    </main>
+
+    <footer class="pied">
+      <p>Studyflow, un projet de Michal et Mamoudou.</p>
+      <a href="confidentialite.html">Vie privée et RGPD</a>
+      <button type="button" id="calme" aria-pressed="false">Arrêter les animations</button>
+    </footer>
+  </body>
+</html>
