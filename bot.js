@@ -544,7 +544,7 @@ export async function creerBot({ calme, dire = () => {} }) {
       prochainClin = t;
     }
     const fache = colere > 0;
-    const adore = !fache && boude < 0 && plaisir > 0.22;
+    const adore = !fache && boude < 0 && plaisir > (dit === "caresse" ? 0.08 : 0.22);
     const etat = boude > 0 ? "boude" : fache ? "colere" : adore ? "caresse" : "calme";
     if (etat !== dit) dire((dit = etat));
     rougeur += ((fache ? 0.45 + colere * 0.25 : 0) - rougeur) * (1 - Math.exp(-dt * 5));
