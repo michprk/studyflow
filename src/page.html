@@ -18,6 +18,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
+    <script src="liste.js"></script>
     <script>
       document.documentElement.classList.add("js");
       try {
@@ -43,7 +44,8 @@
         <a href="#fiche">Les fiches</a>
         <a href="#appli">Toute l'appli</a>
         <a href="#parents">Parents et écoles</a>
-        <a class="nav-demo" href="#video">La vidéo</a>
+        <a class="nav-demo sans-liste" href="#video">La vidéo</a>
+        <a class="nav-demo si-liste" href="#liste">Liste d'attente</a>
       </nav>
     </header>
 
@@ -155,23 +157,6 @@
 
       <section class="appli" id="appli">
         <h2>Tout ton travail scolaire au même endroit</h2>
-        <div class="vitre">
-          <div class="photo" id="photo">
-            <img class="fond" src="img/bureau.webp" width="2048" height="1152" alt="Une élève travaille à son bureau, Studyflow ouvert sur son ordinateur portable" />
-            <div class="ecran">
-              <img src="img/appli/journee.webp" alt="Écran de Studyflow : ta journée" width="1280" height="800" data-ecran="journee" class="la" data-texte="Tes tâches, tes interros et tes fiches du jour." data-titre="Ta journée" />
-              <img src="img/appli/tuteur.webp" alt="" width="1280" height="800" data-ecran="tuteur" data-texte="Un indice, puis un autre. Jamais la réponse toute faite." data-titre="Le tuteur" loading="lazy" />
-              <img src="img/appli/calendrier.webp" alt="" width="1280" height="800" data-ecran="calendrier" data-texte="Écris «&nbsp;interro de maths jeudi&nbsp;», c'est noté." data-titre="Le calendrier" loading="lazy" />
-              <img src="img/appli/examens.webp" alt="" width="1280" height="800" data-ecran="examens" data-texte="Ce qu'il te reste à revoir, et combien de jours." data-titre="Les examens" loading="lazy" />
-              <img src="img/appli/cartes.webp" alt="" width="1280" height="800" data-ecran="cartes" data-texte="Une question, tu réponds de tête, tu retournes." data-titre="Les cartes" loading="lazy" />
-              <img src="img/appli/quiz.webp" alt="" width="1280" height="800" data-ecran="quiz" data-texte="Des questions tirées de ton cours." data-titre="Les quiz" loading="lazy" />
-              <img src="img/appli/erreurs.webp" alt="" width="1280" height="800" data-ecran="erreurs" data-texte="Ce que tu rates revient après 3, 7 et 21 jours." data-titre="Le carnet d'erreurs" loading="lazy" />
-              <img src="img/appli/notes.webp" alt="" width="1280" height="800" data-ecran="notes" data-texte="Ta moyenne, et la note à viser pour ton objectif." data-titre="Les notes" loading="lazy" />
-              <img src="img/appli/focus.webp" alt="" width="1280" height="800" data-ecran="focus" data-texte="25 minutes de travail, 5 minutes de pause." data-titre="Le focus" loading="lazy" />
-            </div>
-            <div class="ancre ancre-bureau" data-pose="bureau"></div>
-          </div>
-        </div>
         <div class="barre">
           <p id="legende" aria-live="polite">Tes tâches, tes interros et tes fiches du jour.</p>
           <div class="onglets" role="group" aria-label="Voir un écran de l'appli">
@@ -185,6 +170,85 @@
             <button type="button" data-ecran="notes" aria-pressed="false">Les notes</button>
             <button type="button" data-ecran="focus" aria-pressed="false">Le focus</button>
           </div>
+        </div>
+        <div class="machine" id="machine">
+          <img class="m-ombre" src="img/mac-ombre.webp" width="1400" height="1120" loading="lazy" alt="" />
+          <canvas class="m-ouvre" width="1200" height="960" aria-hidden="true"></canvas>
+          <picture>
+            <source media="(max-width: 48rem)" srcset="img/tel-cadre.webp" />
+            <img class="m-corps" src="img/mac.webp" width="2800" height="2240" loading="lazy" alt="" />
+          </picture>
+          <div class="ecran">
+            <picture>
+              <source media="(max-width: 48rem)" srcset="img/appli/tel-journee.webp" />
+              <img src="img/appli/journee.webp" srcset="img/appli/journee-1x.webp 1120w, img/appli/journee.webp 2240w" sizes="(max-width: 48rem) 75vw, min(72vw, calc(133svh - 13rem), 1125px)" alt="Écran de Studyflow : ta journée" width="2240" height="1455" loading="lazy" data-ecran="journee" data-titre="Ta journée" data-texte="Tes tâches, tes interros et tes fiches du jour." class="la" />
+            </picture>
+            <picture>
+              <source media="(max-width: 48rem)" srcset="img/appli/tel-tuteur.webp" />
+              <img src="img/appli/tuteur.webp" srcset="img/appli/tuteur-1x.webp 1120w, img/appli/tuteur.webp 2240w" sizes="(max-width: 48rem) 75vw, min(72vw, calc(133svh - 13rem), 1125px)" alt="" width="2240" height="1455" loading="lazy" data-ecran="tuteur" data-titre="Le tuteur" data-texte="Un indice, puis un autre. Jamais la réponse toute faite." />
+            </picture>
+            <picture>
+              <source media="(max-width: 48rem)" srcset="img/appli/tel-calendrier.webp" />
+              <img src="img/appli/calendrier.webp" srcset="img/appli/calendrier-1x.webp 1120w, img/appli/calendrier.webp 2240w" sizes="(max-width: 48rem) 75vw, min(72vw, calc(133svh - 13rem), 1125px)" alt="" width="2240" height="1455" loading="lazy" data-ecran="calendrier" data-titre="Le calendrier" data-texte="Tes cours, tes interros et tes tâches, jour par jour." />
+            </picture>
+            <picture>
+              <source media="(max-width: 48rem)" srcset="img/appli/tel-examens.webp" />
+              <img src="img/appli/examens.webp" srcset="img/appli/examens-1x.webp 1120w, img/appli/examens.webp 2240w" sizes="(max-width: 48rem) 75vw, min(72vw, calc(133svh - 13rem), 1125px)" alt="" width="2240" height="1455" loading="lazy" data-ecran="examens" data-titre="Les examens" data-texte="Ce qu'il te reste à revoir, et combien de jours." />
+            </picture>
+            <picture>
+              <source media="(max-width: 48rem)" srcset="img/appli/tel-cartes.webp" />
+              <img src="img/appli/cartes.webp" srcset="img/appli/cartes-1x.webp 1120w, img/appli/cartes.webp 2240w" sizes="(max-width: 48rem) 75vw, min(72vw, calc(133svh - 13rem), 1125px)" alt="" width="2240" height="1455" loading="lazy" data-ecran="cartes" data-titre="Les cartes" data-texte="Une question, tu réponds de tête, tu retournes." />
+            </picture>
+            <picture>
+              <source media="(max-width: 48rem)" srcset="img/appli/tel-quiz.webp" />
+              <img src="img/appli/quiz.webp" srcset="img/appli/quiz-1x.webp 1120w, img/appli/quiz.webp 2240w" sizes="(max-width: 48rem) 75vw, min(72vw, calc(133svh - 13rem), 1125px)" alt="" width="2240" height="1455" loading="lazy" data-ecran="quiz" data-titre="Les quiz" data-texte="Des questions tirées de ton cours." />
+            </picture>
+            <picture>
+              <source media="(max-width: 48rem)" srcset="img/appli/tel-erreurs.webp" />
+              <img src="img/appli/erreurs.webp" srcset="img/appli/erreurs-1x.webp 1120w, img/appli/erreurs.webp 2240w" sizes="(max-width: 48rem) 75vw, min(72vw, calc(133svh - 13rem), 1125px)" alt="" width="2240" height="1455" loading="lazy" data-ecran="erreurs" data-titre="Le carnet d'erreurs" data-texte="Ce que tu rates revient après 3, 7 et 21 jours." />
+            </picture>
+            <picture>
+              <source media="(max-width: 48rem)" srcset="img/appli/tel-notes.webp" />
+              <img src="img/appli/notes.webp" srcset="img/appli/notes-1x.webp 1120w, img/appli/notes.webp 2240w" sizes="(max-width: 48rem) 75vw, min(72vw, calc(133svh - 13rem), 1125px)" alt="" width="2240" height="1455" loading="lazy" data-ecran="notes" data-titre="Les notes" data-texte="Ta moyenne, et la note à viser pour ton objectif." />
+            </picture>
+            <picture>
+              <source media="(max-width: 48rem)" srcset="img/appli/tel-focus.webp" />
+              <img src="img/appli/focus.webp" srcset="img/appli/focus-1x.webp 1120w, img/appli/focus.webp 2240w" sizes="(max-width: 48rem) 75vw, min(72vw, calc(133svh - 13rem), 1125px)" alt="" width="2240" height="1455" loading="lazy" data-ecran="focus" data-titre="Le focus" data-texte="25 minutes de travail, 5 minutes de pause." />
+            </picture>
+            <span class="encoche"></span>
+          </div>
+          <div class="ancre ancre-bureau" data-pose="bureau"></div>
+        </div>
+      </section>
+
+      <section class="partout" id="partout">
+        <div class="p-texte">
+          <h2>Sur ton ordinateur, et dans ta poche</h2>
+          <p>Studyflow est pensé d'abord pour le grand écran, directement dans ton navigateur. Tu retrouves tout sur ton téléphone.</p>
+          <ul class="magasins">
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 7h20v14H6zM2.5 25h27" /></svg>
+              <span>Pour ordinateur <b>Windows, Mac, Chromebook</b></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3.5h12a2 2 0 0 1 2 2v21a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-21a2 2 0 0 1 2-2zM14 24.5h4" /></svg>
+              <span>Bientôt sur iPhone <b>App Store</b></span>
+            </li>
+            <li>
+              <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 3.5h12a2 2 0 0 1 2 2v21a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2v-21a2 2 0 0 1 2-2zM14 24.5h4" /></svg>
+              <span>Bientôt sur Android <b>Google Play</b></span>
+            </li>
+          </ul>
+        </div>
+        <div class="telephones" id="telephones">
+          <div class="p-mac" aria-hidden="true">
+            <img src="img/mac-ombre.webp" width="1400" height="1120" loading="lazy" alt="" />
+            <img src="img/mac.webp" width="2800" height="2240" loading="lazy" alt="" />
+            <img class="p-dalle" src="img/appli/calendrier-1x.webp" width="1120" height="728" loading="lazy" alt="" />
+          </div>
+          <img class="t-gauche" src="img/tel-gauche.webp" width="1000" height="1700" loading="lazy" alt="Studyflow sur téléphone : le carnet d'erreurs, avec les erreurs à revoir aujourd'hui" />
+          <img class="t-milieu" src="img/tel-milieu.webp" width="1000" height="1800" loading="lazy" alt="Studyflow sur téléphone : l'accueil de l'élève" />
+          <img class="t-droite" src="img/tel-droite.webp" width="1000" height="1700" loading="lazy" alt="Studyflow sur téléphone : une carte à réviser en histoire" />
         </div>
       </section>
 
@@ -254,36 +318,88 @@
 
       <section class="parents" id="parents">
         <h2>Pour les parents et les écoles</h2>
-        <dl>
-          <div>
-            <dt>L'élève écrit, l'IA guide</dt>
-            <dd>Elle peut se tromper : une réponse fausse se signale en un clic.</dd>
+        <div class="pa-grille">
+          <figure class="recu" id="recu">
+            <figcaption>Ce que l'IA recevra quand votre enfant posera une question</figcaption>
+            <dl>
+              <div><dt>Nom</dt><dd class="noir"><span>jamais envoyé</span></dd></div>
+              <div><dt>E-mail</dt><dd class="noir long"><span>jamais envoyé</span></dd></div>
+              <div><dt>Cours</dt><dd class="main">La photosynthèse</dd></div>
+              <div><dt>Question</dt><dd class="main">Pourquoi une plante respire aussi la nuit ?</dd></div>
+            </dl>
+            <p>Ses notes et ses examens ne partent que si l'élève l'autorise dans ses paramètres. L'entreprise qui fournit l'IA, Anthropic, n'a pas le droit d'entraîner ses modèles avec ces messages.</p>
+          </figure>
+          <div class="questions">
+            <details open>
+              <summary>L'IA fait-elle les devoirs à sa place ?</summary>
+              <p>Non. Elle donne un indice, puis un autre. C'est l'élève qui écrit sa réponse.</p>
+            </details>
+            <details>
+              <summary>Et si l'IA se trompe ?</summary>
+              <p>Cela peut arriver, et c'est écrit dans l'appli. Chaque réponse se signale en un clic, et nous relisons les signalements.</p>
+            </details>
+            <details>
+              <summary>Et si mon enfant ne va pas bien ?</summary>
+              <p>L'IA a pour consigne de l'orienter vers un adulte de confiance et vers le 103, Écoute-Enfants, gratuit et anonyme. Elle ne remplace pas une personne.</p>
+            </details>
+            <details>
+              <summary>Où sont ses données ?</summary>
+              <p>À Francfort, en Allemagne. Chaque élève ne voit que les siennes. Ni publicité, ni revente. Il peut tout télécharger ou tout supprimer depuis ses paramètres.</p>
+            </details>
+            <details>
+              <summary>À partir de quel âge ?</summary>
+              <p>Avant 13 ans, le compte reste fermé tant qu'un parent n'a pas donné son accord.</p>
+            </details>
+            <details>
+              <summary>Combien ça coûte ?</summary>
+              <p>Gratuit pour commencer. Ensuite, une formule autour de 5 € par mois, sans obligation.</p>
+            </details>
+            <details>
+              <summary>Comment ça se passe avec une école ?</summary>
+              <p>Un contrat écrit est signé avec elle, comme le demande le RGPD (article 28). Elle peut récupérer les données de ses élèves ou nous les faire effacer.</p>
+            </details>
+            <details>
+              <summary>Est-ce déjà ouvert ?</summary>
+              <p>Pas encore. L'appli est construite, et nous préparons son ouverture aux élèves.</p>
+            </details>
+            <p class="vers-rgpd"><a class="lien" href="confidentialite.html">Vie privée, RGPD et intelligence artificielle</a></p>
           </div>
-          <div>
-            <dt>Ni publicité, ni vente de données</dt>
-            <dd>Avant 13 ans, il faut l'accord d'un parent.</dd>
-          </div>
-          <div>
-            <dt>Gratuit pour commencer</dt>
-            <dd>Puis une formule autour de 5 € par mois, sans obligation.</dd>
-          </div>
-          <div>
-            <dt>Encore en préparation</dt>
-            <dd>L'appli est construite, pas encore ouverte aux élèves.</dd>
-          </div>
-        </dl>
-        <p class="vers-rgpd"><a class="lien" href="confidentialite.html">Vie privée, RGPD et intelligence artificielle</a></p>
+        </div>
       </section>
 
-      <section class="fin">
-        <div>
-          <h2>Présente <span data-nom="ton bot">ton&nbsp;bot</span> à ta classe</h2>
-          <div class="actions">
-            <button class="bouton clair" type="button" id="partager">Partager la page</button>
-          </div>
-          <p class="partage-etat" id="partage-etat" role="status"></p>
+      <section class="fin" id="fin">
+        <div class="fin-photo">
+          <img src="img/soir.webp" width="2048" height="1152" loading="lazy" alt="Une élève travaille à son bureau, Studyflow ouvert sur son ordinateur portable" />
+          <div class="ancre ancre-fin" data-pose="fin"></div>
         </div>
-        <div class="ancre ancre-fin" data-pose="fin"></div>
+        <div class="fin-texte">
+          <h2>Toi et <span data-nom="ton bot">ton&nbsp;bot</span>, ça va le faire.</h2>
+          <button class="bouton" type="button" id="partager">Partager la page</button>
+          <p id="partage-etat" role="status"></p>
+        </div>
+      </section>
+
+      <section class="liste si-liste" id="liste" aria-labelledby="liste-titre">
+        <h2 id="liste-titre">Envie de l'essayer ?</h2>
+        <form id="inscription" novalidate>
+          <div class="l-ligne">
+            <label class="sr" for="courriel">Ton e-mail</label>
+            <input id="courriel" name="email" type="email" maxlength="120" autocomplete="email" inputmode="email" spellcheck="false" placeholder="Ton e-mail" aria-describedby="liste-etat" required />
+            <button class="bouton clair" type="submit">Préviens-moi</button>
+          </div>
+          <div class="l-suite">
+            <fieldset>
+              <legend>Tu es</legend>
+              <label><input type="radio" name="qui" value="Élève" checked /> Élève</label>
+              <label><input type="radio" name="qui" value="Parent" /> Parent</label>
+              <label><input type="radio" name="qui" value="Prof ou école" /> Prof ou école</label>
+            </fieldset>
+            <label class="accord"><input type="checkbox" id="accord" /> J'ai 13 ans ou plus, ou un parent est d'accord.</label>
+            <p class="l-usage">Ton adresse sert à ça, une seule fois, puis elle est effacée. <a href="confidentialite.html#liste">Tes droits</a></p>
+          </div>
+          <input class="piege" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true" />
+          <p class="liste-etat" id="liste-etat" role="status"></p>
+        </form>
       </section>
     </main>
 

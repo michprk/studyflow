@@ -8,6 +8,7 @@
     <meta name="theme-color" content="#6b4bef" />
     <link rel="icon" href="img/icone.png" />
     <link rel="stylesheet" href="style.css" />
+    <script src="liste.js"></script>
   </head>
   <body class="texte">
     <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -35,11 +36,24 @@
         </li>
       </ul>
 
+      <div class="si-liste" id="liste">
+        <h2>La liste d'attente</h2>
+        <ul>
+          <li>Si tu t'inscris, on garde ton e-mail et si tu es élève, parent, prof ou école. Rien d'autre.</li>
+          <li>Ils servent à t'écrire une seule fois, à l'ouverture de l'appli. C'est ton choix (RGPD, article 6.1.a).</li>
+          <li>Ils sont enregistrés dans un formulaire Google, et effacés après ce message, ou au plus tard un an après ton inscription.</li>
+          <li>Avant 13 ans, demande l'accord d'un parent.</li>
+          <li>Tu peux te retirer quand tu veux, en écrivant à <span id="contact">l'adresse de contact, ajoutée ici avant l'ouverture de la liste</span>.</li>
+        </ul>
+      </div>
+
       <h2>Dans l'appli</h2>
       <ul>
         <li>On garde ton e-mail, ton prénom ou pseudo, et ce que tu y mets : cours, tâches, interros, notes.</li>
         <li>Ces données servent à faire marcher ton espace. Elles ne sont jamais vendues.</li>
         <li>La base de données est à Francfort, en Allemagne, chez Supabase.</li>
+        <li>Une copie de secours est prévue chaque nuit. Elle est chiffrée et gardée 14 jours.</li>
+        <li>Chaque compte ne voit que ses propres données, et l'équipe ne lit pas ton contenu.</li>
         <li>Tu peux tout télécharger, ou supprimer ton compte et ses données, depuis les paramètres.</li>
         <li>Avant 13 ans, un parent doit donner son accord.</li>
         <li>Si une école organise l'utilisation de Studyflow, un contrat écrit est signé avec elle (RGPD, article 28).</li>
@@ -51,7 +65,10 @@
         ses réponses sont des exemples écrits à l'avance. Une fois activée :
       </p>
       <ul>
-        <li>Anthropic reçoit ta question et le cours concerné. Jamais ton nom ni ton e-mail.</li>
+        <li>Anthropic reçoit ta question et le cours concerné, et les traite aux États-Unis. Jamais ton nom ni ton e-mail.</li>
+        <li>Tes matières, tes notes et tes examens ne lui sont donnés que si tu l'autorises dans les paramètres.</li>
+        <li>Tes conversations ne sont gardées dans l'appli que si tu le choisis, et supprimées après 90 jours sans nouveau message.</li>
+        <li>Si tu ne vas pas bien, l'IA a pour consigne de t'orienter vers un adulte de confiance et vers le 103, Écoute-Enfants, gratuit et anonyme.</li>
         <li>
           Ses conditions pour les professionnels lui interdisent d'entraîner ses modèles avec ces contenus
           (<a href="https://www.anthropic.com/legal/commercial-terms">conditions commerciales</a>, en anglais).
@@ -80,6 +97,12 @@
         l'<a href="https://www.autoriteprotectiondonnees.be">Autorité de protection des données</a>, à Bruxelles.
       </p>
 
+      <h2>En cas de fuite de données</h2>
+      <p>
+        On prévient l'Autorité de protection des données dans les 72 heures. Si le risque est élevé pour toi, on te
+        prévient aussi directement.
+      </p>
+
       <h2>Qui est responsable</h2>
       <p>
         Studyflow est un projet de Michal et Mamoudou, élèves en Belgique. Le nom du responsable légal et une adresse
@@ -97,5 +120,8 @@
       <p>Studyflow, un projet de Michal et Mamoudou.</p>
       <a href="./">Retour au site</a>
     </footer>
+    <script>
+      if (LISTE.contact) document.querySelector("#contact").textContent = LISTE.contact;
+    </script>
   </body>
 </html>

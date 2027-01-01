@@ -630,46 +630,49 @@ section {
   }
 }
 
-/* Toute l'appli, sur l'ordinateur d'une élève ------------------------------ */
+/* Toute l'appli, sur un ordinateur modélisé dans Blender (blender/materiel.py) ------- */
 .appli {
-  background: var(--v900);
-}
-.vitre {
-  position: relative;
-  height: calc(100svh - 11rem);
-  min-height: 30rem;
-  max-height: 62rem;
+  --m: min(96vw, calc((100svh - 10.5rem) * 1.76), 1500px);
+  padding: clamp(5rem, 10vw, 8rem) 0 clamp(2.5rem, 5vw, 5rem);
+  background: var(--v100);
   overflow: clip;
-  background: #a89fae;
 }
-/* La photo garde ses 2048 x 1152 pixels ; site.js la cadre avec translate et scale. */
-.photo {
+.appli h2 {
+  max-width: 11em;
+  padding: 0 var(--bord) clamp(1.25rem, 3vw, 2.5rem);
+  box-sizing: content-box;
+  font-size: clamp(2.5rem, 6.4vw, 6rem);
+}
+.barre {
+  display: grid;
+  gap: 0.6rem;
+  padding: 1rem var(--bord) 0;
+}
+.machine {
+  position: relative;
+  width: var(--m);
+  aspect-ratio: 5 / 4;
+  margin: calc(var(--m) * -0.012) auto 0;
+}
+.machine > img,
+.machine > canvas,
+.m-corps {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 2048px;
-  height: 1152px;
-  transform-origin: 0 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
-.photo.glisse {
-  transition: transform 1.7s cubic-bezier(0.6, 0, 0.12, 1);
-}
-.photo .fond {
-  display: block;
-  width: 2048px;
-  height: 1152px;
-}
-.ecran {
+/* La dalle : mêmes mesures que le rendu (blender/rendus/ecran-mac.json). */
+.ecran,
+.p-dalle {
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 1280px;
-  height: 800px;
+  left: 12.5%;
+  top: 6.427%;
+  width: 75%;
+  height: 60.896%;
   overflow: hidden;
-  background: #f3efff;
-  transform-origin: 0 0;
-  transform: matrix3d(0.2582921, -0.02952582, 0, -0.00007326, -0.09049457, 0.34503256, 0, -0.00003763, 0, 0, 1, 0, 1084, 432, 0, 1);
-  backface-visibility: hidden;
+  border-radius: 0.9% 0.9% 0 0 / 1.4% 1.4% 0 0;
+  background: #f0ebff;
 }
 .ecran img {
   position: absolute;
@@ -686,36 +689,37 @@ section {
   opacity: 1;
   transform: none;
 }
-/* Un peu de la lumière de la fenêtre sur la dalle. */
-.ecran::after {
-  content: "";
+.encoche {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(105deg, rgb(255 255 255 / 0.16), transparent 38%);
+  top: -1px;
+  left: 50%;
+  width: 12.2%;
+  height: 3.9%;
+  translate: -50% 0;
+  border-radius: 0 0 5% 5% / 0 0 30% 30%;
+  background: #08080b;
+}
+.js .machine .m-corps,
+.js .machine .ecran {
+  opacity: 0;
+}
+.js .machine.ouvert .m-corps {
+  opacity: 1;
+  transition: opacity 0.35s;
+}
+.js .machine.ouvert .ecran {
+  opacity: 1;
+  transition: opacity 0.45s 0.2s;
 }
 .ancre-bureau {
   position: absolute;
-  left: 1560px;
-  top: 635px;
-  width: 210px;
-  height: 320px;
-}
-.appli h2 {
-  max-width: 11em;
-  padding: 0 var(--bord) clamp(2.5rem, 5vw, 4.5rem);
-  box-sizing: content-box;
-  color: #fff;
-  font-size: clamp(2.5rem, 6.4vw, 6rem);
-}
-.barre {
-  display: grid;
-  align-content: center;
-  gap: 1rem;
-  min-height: 11rem;
-  padding: 1.25rem var(--bord);
+  left: 78%;
+  top: 62.6%;
+  width: 15%;
+  height: 25.5%;
 }
 #legende {
-  color: #fff;
+  color: var(--v900);
   font-size: clamp(1.25rem, 2.1vw, 1.9rem);
   font-weight: 700;
   letter-spacing: -0.02em;
@@ -736,20 +740,19 @@ section {
   border: 0;
   border-bottom: 3px solid transparent;
   background: none;
-  color: var(--v200);
+  color: var(--v800);
   font: 600 1.05rem/1.3 Figtree, system-ui, sans-serif;
   cursor: pointer;
 }
 .onglets button:hover {
-  color: #fff;
+  color: var(--v900);
 }
 .onglets button[aria-pressed="true"] {
-  border-color: #fff;
-  color: #fff;
+  border-color: var(--v600);
+  color: var(--v900);
 }
-.appli :focus-visible {
-  outline-color: #fff;
-  outline-offset: -2px;
+.onglets :focus-visible {
+  outline-offset: -3px;
 }
 
 /* Interro --------------------------------------------------------------- */
@@ -942,6 +945,95 @@ section {
     transform 0.45s calc(var(--r, 0) * 0.16s) var(--sortie);
 }
 
+html:not(.avec-liste) .si-liste,
+.avec-liste .sans-liste {
+  display: none;
+}
+
+/* Ordinateur et téléphone ------------------------------------------------------ */
+.partout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  height: clamp(36rem, 92svh, 52rem);
+  padding: 0 var(--bord);
+  background: var(--v300);
+  overflow: clip;
+}
+.partout h2 {
+  font-size: clamp(2.3rem, 4.6vw, 4.5rem);
+}
+.p-texte > p {
+  max-width: 30rem;
+  margin-top: 1.5rem;
+  color: var(--v900);
+  font-size: 1.2rem;
+}
+.magasins {
+  display: grid;
+  gap: 1.1rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.magasins li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--v900);
+  line-height: 1.25;
+}
+.magasins b {
+  display: block;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.magasins svg {
+  flex: none;
+  width: 2.6rem;
+  fill: none;
+  stroke: var(--v800);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* Trois vrais rendus de téléphone, à la même échelle : --u vaut un centimètre du modèle. */
+.telephones {
+  --u: clamp(2.1rem, min(2.95vw, 5.4svh), 3rem);
+  position: relative;
+  align-self: stretch;
+}
+.telephones > img {
+  position: absolute;
+  left: 50%;
+  width: auto;
+  height: calc(var(--u) * 17.4);
+  translate: -50% 0;
+  filter: drop-shadow(0 1.75rem 1.5rem rgb(32 16 80 / 0.38));
+  transition: transform 1.1s var(--sortie);
+}
+.telephones > .t-gauche {
+  top: 21%;
+  transform: translateX(calc(var(--u) * -5.7));
+}
+.telephones > .t-droite {
+  top: 21%;
+  transform: translateX(calc(var(--u) * 5.7));
+}
+.telephones > .t-milieu {
+  top: 7%;
+  z-index: 1;
+  height: calc(var(--u) * 15.6);
+}
+.js .telephones:not(.vu) > img {
+  transform: translateY(45%);
+}
+.p-mac {
+  display: none;
+}
+
 /* Vidéo : le bot est debout sur le bord de l'écran ------------------------ */
 .video-section {
   padding: clamp(5rem, 9vw, 7rem) var(--bord) clamp(5rem, 10vw, 8rem);
@@ -1017,67 +1109,160 @@ section {
 /* Parents et écoles -------------------------------------------------------- */
 .parents {
   padding: clamp(5rem, 10vw, 8rem) var(--bord);
+  background: #fff;
 }
-.parents dl {
+.pa-grille {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2.5rem clamp(2.5rem, 7vw, 6rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: clamp(2.5rem, 6vw, 6rem);
+  align-items: start;
   margin-top: clamp(2.5rem, 5vw, 4rem);
 }
-.parents dt {
-  margin-bottom: 0.3rem;
-  font-size: clamp(1.4rem, 2.2vw, 2rem);
-  font-weight: 800;
-  letter-spacing: -0.025em;
-  line-height: 1.15;
+.recu {
+  position: sticky;
+  top: 2.5rem;
+  margin: 0;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  background: var(--v50);
+}
+.recu figcaption {
   color: var(--v900);
+  font-size: clamp(1.3rem, 1.9vw, 1.65rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  text-wrap: balance;
 }
-.vers-rgpd {
-  margin-top: 3rem;
+.recu dl {
+  margin: 1.75rem 0;
 }
-
-/* Fin ----------------------------------------------------------------------- */
-.fin {
+.recu dl > div {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 2rem;
-  align-items: end;
-  padding: clamp(5rem, 9vw, 7rem) max(var(--marge), calc((100vw - var(--large)) / 2)) 0;
-  background: var(--v600);
+  grid-template-columns: 6rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.55rem 0;
+}
+.recu dd {
+  color: #23409a;
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.recu .noir {
+  justify-self: start;
+  padding: 0.3rem 0.8rem;
+  background: linear-gradient(#150a33, #150a33) no-repeat 0 0 / 100% 100%;
   color: #fff;
+  font-size: 1rem;
+  line-height: 1.3;
 }
-.fin h2 {
-  font-size: clamp(2.75rem, 6vw, 5.75rem);
-  color: #fff;
+.recu .long {
+  padding-right: 5rem;
 }
-.fin > div:first-child {
-  align-self: center;
-  padding-bottom: clamp(3rem, 7vw, 6rem);
+.js .recu:not(.vu) .noir {
+  background-size: 0 100%;
 }
-.fin p {
-  max-width: 30rem;
-  margin: 1.5rem 0 2rem;
-  font-size: 1.25rem;
+.js .recu .noir {
+  transition: background-size 0.5s 0.35s var(--sortie);
 }
-.fin .lien {
-  color: #fff;
+.js .recu .long {
+  transition-delay: 0.6s;
 }
-.fin .actions {
-  margin-top: 2.25rem;
-}
-.fin .partage-etat {
-  min-height: 1.6em;
-  margin: 1.25rem 0 0;
+.recu > p {
   font-size: 1.05rem;
 }
-.fin :focus-visible {
-  outline-color: #fff;
+.questions details {
+  border-bottom: 1.5px solid var(--v200);
+}
+.questions summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 1.15rem 0;
+  color: var(--v900);
+  font-size: clamp(1.2rem, 1.8vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  cursor: pointer;
+  list-style: none;
+}
+.questions summary::-webkit-details-marker {
+  display: none;
+}
+.questions summary::after {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  margin-right: 0.3rem;
+  border: solid var(--v600);
+  border-width: 0 3px 3px 0;
+  rotate: 45deg;
+  transition: rotate 0.3s var(--sortie);
+}
+.questions details[open] summary::after {
+  rotate: 225deg;
+}
+.questions summary:hover {
+  color: var(--v700);
+}
+.questions details p {
+  max-width: 36rem;
+  padding: 0 2rem 1.4rem 0;
+}
+.vers-rgpd {
+  margin-top: 2rem;
+}
+
+/* Fin : la photo remplit l'écran, le bot est debout sur le bureau ---------------------- */
+.fin {
+  --h: max(100svh, 38rem);
+  --w: max(100vw, calc(var(--h) * 16 / 9));
+  height: var(--h);
+  overflow: clip;
+  background: #9b93a8;
+}
+.fin-photo {
+  position: absolute;
+  top: 50%;
+  left: clamp(100vw - var(--w), 50vw - var(--w) * var(--vise, 0.56), 0px);
+  width: var(--w);
+  aspect-ratio: 16 / 9;
+  translate: 0 -50%;
+}
+.fin-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 .ancre-fin {
-  justify-self: center;
-  width: min(100%, 26rem);
-  height: clamp(20rem, 58svh, 32rem);
+  position: absolute;
+  left: 75.6%;
+  top: 49%;
+  width: 12.5%;
+  height: 35%;
 }
+.fin-texte {
+  position: absolute;
+  top: clamp(2.5rem, 7svh, 5rem);
+  left: 47%;
+  width: min(31vw, 34rem);
+}
+.fin h2 {
+  font-size: clamp(2.4rem, min(4.5vw, 7.6svh), 5rem);
+}
+.fin .bouton {
+  margin-top: clamp(1.25rem, 3svh, 2rem);
+}
+#partage-etat {
+  min-height: 1.6em;
+  margin-top: 1rem;
+  color: var(--v900);
+  font-weight: 600;
+}
+
 .pied {
   display: flex;
   flex-wrap: wrap;
@@ -1100,8 +1285,100 @@ section {
   text-underline-offset: 0.3em;
   cursor: pointer;
 }
-.pied :focus-visible {
+.pied :focus-visible,
+.liste :focus-visible {
   outline-color: #fff;
+}
+
+/* Liste d'attente : une seule ligne, le reste n'apparaît que si on s'en sert ------------- */
+.liste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 1.5rem clamp(2rem, 6vw, 6rem);
+  padding: clamp(3rem, 6vw, 5rem) var(--bord) clamp(1rem, 2vw, 2rem);
+  background: var(--v600);
+  color: #fff;
+}
+.liste h2 {
+  color: #fff;
+  font-size: clamp(1.8rem, 3vw, 2.75rem);
+}
+.l-ligne {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+}
+#courriel {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0;
+  border: 0;
+  border-bottom: 3px solid #fff;
+  border-radius: 0;
+  background: none;
+  color: #fff;
+  font: 700 clamp(1.3rem, 2vw, 1.7rem) / 1.3 Figtree, system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+#courriel::placeholder {
+  color: #fff;
+  opacity: 0.85;
+}
+#courriel:focus-visible {
+  outline: 0;
+  box-shadow: 0 4px 0 #fff;
+}
+.l-suite {
+  display: grid;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+}
+.js .liste form:not(.commence) .l-suite {
+  display: none;
+}
+.liste fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.liste legend {
+  float: left;
+  margin-right: 1.5rem;
+  padding: 0.35rem 0;
+  font-weight: 700;
+}
+.liste fieldset label,
+.liste .accord {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0;
+  cursor: pointer;
+}
+.liste :is([type="radio"], [type="checkbox"]) {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0;
+  accent-color: var(--v900);
+}
+.piege {
+  position: absolute;
+  left: -99rem;
+}
+.liste-etat {
+  min-height: 1.6em;
+  margin-top: 0.75rem;
+  font-weight: 700;
+}
+.l-usage {
+  font-size: 1rem;
+}
+.l-usage a {
+  color: #fff;
 }
 
 /* Page « Vie privée » --------------------------------------------------------- */
@@ -1148,6 +1425,27 @@ section {
   transition: none !important;
 }
 
+/* Écran plus haut que large : on se rapproche, et le bot passe devant l'ordinateur. */
+@media (max-aspect-ratio: 1/1) {
+  .fin-photo {
+    --vise: 0.65;
+  }
+  .fin-texte {
+    top: clamp(3.5rem, 9svh, 7rem);
+    left: var(--marge);
+    width: calc(100vw - 2 * var(--marge));
+  }
+  .fin h2 {
+    font-size: clamp(2.6rem, 9vw, 5rem);
+  }
+  .ancre-fin {
+    left: 60%;
+    top: 63%;
+    width: 13%;
+    height: 29%;
+  }
+}
+
 /* Petits écrans ----------------------------------------------------------------- */
 @media (max-width: 60rem) {
   .souffle {
@@ -1156,19 +1454,34 @@ section {
     top: 3%;
     width: 8.5rem;
   }
-  .fin,
+  .liste,
   .interro-section {
     grid-template-columns: minmax(0, 1fr);
-  }
-  .fin > div:first-child {
-    padding-bottom: 0;
-  }
-  .ancre-fin {
-    height: 19rem;
   }
   .i-texte {
     position: static;
     order: 0;
+  }
+  .pa-grille,
+  .partout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .recu {
+    position: static;
+  }
+  .partout {
+    height: auto;
+    padding-top: clamp(4rem, 9vw, 6rem);
+  }
+  .telephones {
+    --u: clamp(2rem, 5.4vw, 2.9rem);
+    height: calc(var(--u) * 13);
+  }
+  .telephones > .t-milieu {
+    top: 0;
+  }
+  .telephones > :is(.t-gauche, .t-droite) {
+    top: 12%;
   }
   /* Le bot se tient sur le bord de la copie. */
   .ancre-interro {
@@ -1306,9 +1619,8 @@ section {
   .v-titre {
     gap: 0.5rem;
   }
-  .parents dl {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 2rem;
+  .recu dl > div {
+    grid-template-columns: 5rem minmax(0, 1fr);
   }
   .souffle {
     right: auto;
@@ -1317,15 +1629,69 @@ section {
     width: 7rem;
     font-size: 1.5rem;
   }
-  .vitre {
-    height: 62svh;
-    min-height: 26rem;
+  /* Sur un téléphone, l'appli se montre dans un téléphone, puis on voit l'ordinateur. */
+  .machine {
+    width: min(76vw, 42svh);
+    aspect-ratio: 800 / 1640;
+    margin-top: 1.25rem;
+  }
+  .m-ombre,
+  .m-ouvre {
+    display: none;
+  }
+  /* Mesures de blender/rendus/ecran-tel.json. */
+  .ecran {
+    left: 3.7%;
+    top: 1.122%;
+    width: 92.6%;
+    height: 97.756%;
+    border-radius: 15.1% / 6.97%;
+  }
+  .encoche {
+    top: 1.15%;
+    width: 31.5%;
+    height: 4.3%;
+    border-radius: 99rem;
+    background: #000;
   }
   .ancre-bureau {
-    left: 1400px;
-    top: 226px;
-    width: 150px;
-    height: 214px;
+    left: 84%;
+    top: 70%;
+    width: 30%;
+    height: 27%;
+  }
+  .telephones {
+    height: 96vw;
+  }
+  .telephones > :is(.t-gauche, .t-droite) {
+    display: none;
+  }
+  .p-mac {
+    display: block;
+    position: absolute;
+    left: -4vw;
+    top: 4vw;
+    width: 92vw;
+    aspect-ratio: 5 / 4;
+  }
+  .p-mac img:not(.p-dalle) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .telephones > .t-milieu {
+    left: auto;
+    right: 0;
+    top: 22vw;
+    height: 72vw;
+    translate: 0 0;
+  }
+  .l-ligne {
+    flex-wrap: wrap;
+  }
+  #courriel {
+    flex-basis: 100%;
   }
   .histoire {
     align-items: start;

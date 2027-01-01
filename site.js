@@ -157,24 +157,13 @@ surveiller(
   revenir,
 );
 
-// Toute l'appli : la photo s'avance vers l'écran, puis les vrais écrans défilent.
-const appli = $("#appli");
-const photo = $("#photo");
-const vitre = $(".vitre");
+// Toute l'appli : l'ordinateur s'ouvre, son écran s'allume, puis les vrais écrans défilent.
+const machine = $("#machine");
+const toileMac = $(".m-ouvre");
 const legende = $("#legende");
 const onglets = $$(".onglets button");
 const ecrans = $$(".ecran img");
-/** Cadre la photo : vue large, ou rapprochée sur l'ordinateur. Repères en pixels de la photo. */
-function cadrer(pres) {
-  const L = vitre.clientWidth;
-  const H = vitre.clientHeight;
-  const petit = L < 768;
-  const large = Math.max(L / 2048, H / 1152);
-  const k = pres ? (petit ? Math.max(large, L / 540) : Math.max(large * 1.15, Math.min(L / 1150, H / 640))) : large;
-  const [cx, cy] = pres ? (petit ? [1302, 560] : [1215, 655]) : petit ? [1180, 576] : [1024, 640];
-  const borne = (c, vue, total) => Math.min(0, Math.max(vue - total * k, vue / 2 - c * k));
-  photo.style.transform = `translate(${borne(cx, L, 2048)}px, ${borne(cy, H, 1152)}px) scale(${k})`;
-}
+const surTelephone = matchMedia("(max-width: 48rem)");
 function montrerEcran(nom) {
   for (const b of onglets) b.setAttribute("aria-pressed", String(b.dataset.ecran === nom));
   for (const i of ecrans) {
@@ -186,20 +175,55 @@ function montrerEcran(nom) {
   const b = onglets.find((o) => o.dataset.ecran === nom);
   b.parentElement.scrollTo({ left: b.offsetLeft - 24, behavior: calme() ? "instant" : "smooth" });
 }
+// Les images de l'ouverture se chargent quand la section approche.
+const IMAGES = 26;
+let ouverture = [];
+const pinceau = toileMac.getContext("2d");
+function dessinerMac(n) {
+  pinceau.clearRect(0, 0, toileMac.width, toileMac.height);
+  pinceau.drawImage(ouverture[n], 0, 0, toileMac.width, toileMac.height);
+}
+const approche = new IntersectionObserver(
+  async ([e]) => {
+    if (!e.isIntersecting) return;
+    approche.disconnect();
+    for (const i of ecrans) i.loading = "eager";
+    if (surTelephone.matches || calme() || !pinceau) return;
+    try {
+      const toutes = await Promise.all(
+        Array.from({ length: IMAGES }, async (_, n) => {
+          const i = new Image();
+          i.src = `img/ouvre/${String(n).padStart(2, "0")}.webp`;
+          await i.decode();
+          return i;
+        }),
+      );
+      ouverture = toutes;
+      if (!machine.classList.contains("ouvert")) dessinerMac(0);
+    } catch {}
+  },
+  { rootMargin: "1600px 0px" },
+);
+approche.observe(machine);
+
 let defile = 0;
 let visite = 0;
-function avancer() {
-  appli.classList.add("pres");
-  cadrer(true);
+async function ouvrir(moi) {
+  if (!ouverture.length || calme() || surTelephone.matches) return machine.classList.add("ouvert");
+  const debut = performance.now();
+  for (let n = 0; n < IMAGES - 1; ) {
+    const t = await new Promise(requestAnimationFrame);
+    if (moi !== visite) return;
+    n = Math.min(IMAGES - 1, Math.max(0, Math.floor(((t - debut) / 1250) * IMAGES)));
+    dessinerMac(n);
+  }
+  machine.classList.add("ouvert");
 }
 async function visiter() {
   const moi = ++visite;
-  await attendre(1700);
-  if (moi !== visite) return;
-  avancer();
-  for (const i of ecrans) i.loading = "eager";
+  await ouvrir(moi);
+  if (moi !== visite || calme()) return;
   clearInterval(defile);
-  if (calme()) return;
   legende.setAttribute("aria-live", "off");
   defile = setInterval(() => {
     const ici = onglets.findIndex((b) => b.getAttribute("aria-pressed") === "true");
@@ -211,20 +235,15 @@ for (const b of onglets)
     visite += 1;
     clearInterval(defile);
     legende.setAttribute("aria-live", "polite");
-    avancer();
+    machine.classList.add("ouvert");
     montrerEcran(b.dataset.ecran);
     bot.geste("oui", 0.9);
   });
-new ResizeObserver(() => {
-  photo.classList.remove("glisse");
-  cadrer(appli.classList.contains("pres"));
-  requestAnimationFrame(() => photo.classList.add("glisse"));
-}).observe(vitre);
-surveiller(vitre, 0.6, visiter, () => {
+surveiller(machine, 0.5, visiter, () => {
   visite += 1;
   clearInterval(defile);
-  appli.classList.remove("pres");
-  cadrer(false);
+  machine.classList.remove("ouvert");
+  if (ouverture.length) dessinerMac(0);
   montrerEcran(onglets[0].dataset.ecran);
 });
 
@@ -265,6 +284,43 @@ surveiller(
     bot.humeur(null);
   },
 );
+
+// Les téléphones montent, et les lignes noires couvrent le nom et l'e-mail.
+for (const s of ["#telephones", "#recu"]) surveiller($(s), 0.35, () => $(s).classList.add("vu"), () => $(s).classList.remove("vu"));
+
+// Le reste du formulaire n'apparaît que quand on commence à écrire son adresse.
+$("#courriel").addEventListener("input", () => $("#inscription").classList.add("commence"));
+
+// Liste d'attente : l'adresse ne part que si le formulaire est branché (voir liste.js).
+$("#inscription").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  ev.currentTarget.classList.add("commence");
+  const etat = $("#liste-etat");
+  const courriel = $("#courriel");
+  const dire = (texte, champ) => {
+    etat.textContent = fr(texte);
+    courriel.toggleAttribute("aria-invalid", champ === courriel);
+    champ?.focus({ preventScroll: true });
+  };
+  courriel.value = courriel.value.trim();
+  if (!courriel.validity.valid || !/@[^@]+\.[^@.]{2,}$/.test(courriel.value)) return dire("Vérifie ton e-mail : il ressemble à prenom@exemple.be.", courriel);
+  if (!$("#accord").checked) return dire("Coche la case. Si tu as moins de 13 ans, demande d'abord à un parent.", $("#accord"));
+  if (ev.target.elements.site.value) return;
+  const { envoi, champs } = window.LISTE;
+  if (!envoi) return dire("Aperçu : la liste n'est pas encore branchée, rien n'a été envoyé.");
+  const bouton = $("button", ev.target);
+  bouton.disabled = true;
+  try {
+    const corps = new URLSearchParams({ [champs.email]: courriel.value, [champs.qui]: ev.target.elements.qui.value });
+    await fetch(envoi, { method: "POST", mode: "no-cors", body: corps });
+    ev.target.reset();
+    dire("C'est noté, merci !");
+    bot.geste("joie", 1.6);
+  } catch {
+    dire("Ça n'est pas parti. Vérifie ta connexion et réessaie.");
+  }
+  bouton.disabled = false;
+});
 
 // Partager.
 $("#partager").addEventListener("click", async () => {
